@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Document {
+  id               String             @id @default(cuid())
+  filename         String
+  mimeType         String
+  fileSize         Int
+  extractedText    String             @db.Text
+  pageCount        Int?
+  processingStatus String             @default("PROCESSED")
+  errorMessage     String?            @db.Text
+  createdAt        DateTime           @default(now())
+  analyses         AnalysisDocument[]
+
+  @@index([createdAt])
+}
+
+model Analysis {
+  id           String             @id @default(cuid())
+  instruction  String             @db.Text
+  provider     String
+  status       String             @default("COMPLETED")
+  result       Json?
+  errorMessage String?            @db.Text
+  createdAt    DateTime           @default(now())
+  documents    AnalysisDocument[]
+
+  @@index([createdAt])
+}
+
+model AnalysisDocument {
+  id         String   @id @default(cuid())
+  analysisId String
+  documentId String
+  analysis   Analysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([analysisId, documentId])
+  @@index([analysisId])
+  @@index([documentId])
+}

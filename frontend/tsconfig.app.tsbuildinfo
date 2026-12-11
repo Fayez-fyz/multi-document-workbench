@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/AnalysisResultsCard.tsx","./src/components/DocumentListCard.tsx","./src/components/DocumentUploadCard.tsx","./src/components/InstructionCard.tsx","./src/services/api.ts","./src/types/api.ts","./src/utils/formatters.ts"],"version":"5.9.3"}
